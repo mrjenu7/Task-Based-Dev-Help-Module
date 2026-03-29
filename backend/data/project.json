@@ -1,0 +1,69 @@
+[{
+  "project_name": "Login System",
+  "description": "A web-based authentication system that allows users to securely log in and access the application.",
+  
+  "tech_stack": {
+    "backend": ["Node.js", "Express"],
+    "frontend": ["React"],
+    "database": ["MongoDB"]
+  },
+  "task_tech_map": {
+  "task1": "backend",
+  "task2": "frontend",
+  "task3": "database"
+},
+
+  "features": [
+    "User authentication",
+    "Login API",
+    "Frontend login UI",
+    "Error handling",
+    "Validation"
+  ],
+
+  "architecture": {
+    "type": "Full Stack Web Application",
+    "communication": "REST API",
+    "authentication": "JWT-based"
+  },
+  "tasks": {
+    "task1": "Build Login Backend",
+    "task2": "Design Frontend UI of Login",
+    "task3": "database Conenction"
+  }
+},
+{
+  "project_name": "Spotify Clone",
+  "description": "Spotify is a digital music, podcast, and video service that gives you access to millions of songs and other content from creators all over the world.\n\nBasic functions such as playing music are totally free, but you can also choose to upgrade to Spotify Premium.\n\nWhether you have Premium or not, you can:\n\nGet recommendations based on your taste\nBuild collections of music and podcasts\nAnd more!\nSpotify is available across a range of devices, including computers, phones, tablets, speakers, TVs, and cars, and you can easily transition from one to another with Spotify Connect.",
+  
+  "tech_stack": {
+    "backend": ["Node.js", "Express"],
+    "frontend": ["React"],
+    "database": ["MongoDB"]
+  },
+  "task_tech_map": {
+  "task1": "backend",
+  "task2": "frontend",
+  "task3": "database"
+},
+
+  "features": [
+    "User authentication",
+    "Login API",
+    "Frontend login UI",
+    "Error handling",
+    "Validation"
+  ],
+
+  "architecture": {
+    "type": "Full Stack Web Application",
+    "communication": "REST API",
+    "authentication": "JWT-based"
+  },
+  "tasks": {
+    "task1": "Build Login Backend",
+    "task2": "Design Frontend UI of Login",
+    "task3": "database Conenction"
+  }
+}
+]

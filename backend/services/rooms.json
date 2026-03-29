@@ -1,0 +1,479 @@
+{
+  "room_1774344997122": {
+    "room_name": "Team Alpha",
+    "project": {
+      "project_name": "Netflix clone",
+      "description": "Create a Netflix clone to manage Movies and series.",
+      "start_date": "2026-03-29",
+      "end_date": "2026-03-31",
+      "tasks": [
+        "Create Backend API",
+        "Design Frontend UI",
+        "Connect Backend with Database"
+      ],
+      "tech_stack": {
+        "Selected": [
+          ".NET(MVC)",
+          "HTML",
+          "CSS",
+          "JavaScript",
+          "FastAPI",
+          "React"
+        ]
+      }
+    },
+    "chat": [],
+    "completed_tasks": [
+      "task1"
+    ],
+    "current_chat_id": "chat_1774502459678",
+    "chats": [
+      {
+        "chat_id": "chat_1774502459678",
+        "title": "What is Task1?",
+        "messages": [
+          {
+            "sender": "user",
+            "text": "what is Task1?"
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Details",
+                "content": "Task: Create Backend API\n\nOverview:\nCreate Backend API"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "Help me to build task1."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Help",
+                "content": "Here\u2019s a step-by-step guide to creating a Backend API using .NET MVC:\n\nStep 1: Set Up the Project\n1. Open Visual Studio.\n2. Create a new project:\n   - Select ASP.NET Core Web Application.\n   - Choose API as the project template.\n   - Name the project (e.g., BackendAPI).\n   - Click Create.\n\nStep 2: Define the Model\n1. In the Models folder, create a new class (e.g., Product.cs).\n   csharp\n   namespace BackendAPI.Models\n   {\n       public class Product\n       {\n           public int Id { get; set; }\n           public string Name { get; set; }\n           public decimal Price { get; set; }\n       }\n   }\n   \n\nStep 3: Create a Controller\n1. Right-click on the Controllers folder and select Add > Controller.\n2. Choose API Controller with read/write actions.\n3. Name it (e.g., ProductsController).\n4. Replace the generated code with:\n   csharp\n   using Microsoft.AspNetCore.Mvc;\n   using BackendAPI.Models;\n   using System.Collections.Generic;\n\n   namespace BackendAPI.Controllers\n   {\n       [Route(\"api/[controller]\")]\n       [ApiController]\n       public class ProductsController : ControllerBase\n       {\n           private static List<Product> products = new List<Product>\n           {\n               new Product { Id = 1, Name = \"Product1\", Price = 10.99m },\n               new Product { Id = 2, Name = \"Product2\", Price = 20.99m }\n           };\n\n           // GET: api/products\n           [HttpGet]\n           public ActionResult<IEnumerable<Product>> Get()\n           {\n               return products;\n           }\n\n           // GET: api/products/5\n           [HttpGet(\"{id}\")]\n           public ActionResult<Product> Get(int id)\n           {\n               var product = products.Find(p => p.Id == id);\n               if (product == null)\n               {\n                   return NotFound();\n               }\n               return product;\n           }\n\n           // POST: api/products\n           [HttpPost]\n           public ActionResult<Product> Post([FromBody] Product product)\n           {\n               products.Add(product);\n               return CreatedAtAction(nameof(Get), new { id = product.Id }, product);\n           }\n\n           // PUT: api/products/5\n           [HttpPut(\"{id}\")]\n           public IActionResult Put(int id, [FromBody] Product updatedProduct)\n           {\n               var product = products.Find(p => p.Id == id);\n               if (product == null)\n               {\n                   return NotFound();\n               }\n               product.Name = updatedProduct.Name;\n               product.Price = updatedProduct.Price;\n               return NoContent();\n           }\n\n           // DELETE: api/products/5\n           [HttpDelete(\"{id}\")]\n           public IActionResult Delete(int id)\n           {\n               var product = products.Find(p => p.Id == id);\n               if (product == null)\n               {\n                   return NotFound();\n               }\n               products.Remove(product);\n               return NoContent();\n           }\n       }\n   }\n   \n\nStep 4: Run the API\n1. Press F5 or click Run to start the application.\n2. Use tools like Postman or Swagger (if enabled) to test the API endpoints:\n   - GET /api/products - Retrieve all products.\n   - GET /api/products/{id} - Retrieve a specific product.\n   - POST /api/products - Add a new product.\n   - PUT /api/products/{id} - Update an existing product.\n   - DELETE /api/products/{id} - Delete a product.\n\nStep 5: Optional - Enable Swagger\n1. Install the Swashbuckle.AspNetCore NuGet package.\n2. Add Swagger configuration in Startup.cs:\n   csharp\n   public void ConfigureServices(IServiceCollection services)\n   {\n       services.AddControllers();\n       services.AddSwaggerGen(c =>\n       {\n           c.SwaggerDoc(\"v1\", new OpenApiInfo { Title = \"BackendAPI\", Version = \"v1\" });\n       });\n   }\n\n   public void Configure(IApplicationBuilder app, IWebHostEnvironment env)\n   {\n       if (env.IsDevelopment())\n       {\n           app.UseDeveloperExceptionPage();\n           app.UseSwagger();\n           app.UseSwaggerUI(c => c.SwaggerEndpoint(\"/swagger/v1/swagger.json\", \"BackendAPI v1\"));\n       }\n\n       app.UseRouting();\n       app.UseEndpoints(endpoints =>\n       {\n           endpoints.MapControllers();\n       });\n   }\n   \n\nThis completes the Backend API creation. Test the endpoints to ensure functionality."
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "what is Task2?"
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Details",
+                "content": "Task: Design Frontend UI\n\nOverview:\nDesign Frontend UI"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "Task1 is done."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Completed",
+                "content": "task1 marked as completed."
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "Help me to complete task2."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Help",
+                "content": "Step-by-Step Solution to Complete Task2: Design Frontend UI Using ReactJS\n\nStep 1: Set Up the React Project\n1. Install Node.js if not already installed.\n2. Create a new React project:\n   bash\n   npx create-react-app frontend-ui\n   cd frontend-ui\n   \n\nStep 2: Create Basic UI Components\n1. Create a components folder inside src.\n2. Create a Header.js file:\n   javascript\n   import React from 'react';\n\n   const Header = () => {\n       return (\n           <header>\n               <h1>Welcome to My App</h1>\n           </header>\n       );\n   };\n\n   export default Header;\n   \n\n3. Create a Footer.js file:\n   javascript\n   import React from 'react';\n\n   const Footer = () => {\n       return (\n           <footer>\n               <p>&copy; 2023 My App</p>\n           </footer>\n       );\n   };\n\n   export default Footer;\n   \n\n4. Create a MainContent.js file:\n   javascript\n   import React from 'react';\n\n   const MainContent = () => {\n       return (\n           <main>\n               <p>This is the main content of the application.</p>\n           </main>\n       );\n   };\n\n   export default MainContent;\n   \n\nStep 3: Combine Components in App.js\n1. Update src/App.js:\n   javascript\n   import React from 'react';\n   import Header from './components/Header';\n   import MainContent from './components/MainContent';\n   import Footer from './components/Footer';\n   import './App.css';\n\n   function App() {\n       return (\n           <div className=\"App\">\n               <Header />\n               <MainContent />\n               <Footer />\n           </div>\n       );\n   }\n\n   export default App;\n   \n\nStep 4: Add Basic Styling\n1. Update src/App.css:\n   css\n   .App {\n       text-align: center;\n       font-family: Arial, sans-serif;\n   }\n\n   header {\n       background-color: 282c34;\n       padding: 20px;\n       color: white;\n   }\n\n   main {\n       padding: 20px;\n   }\n\n   footer {\n       background-color: 282c34;\n       padding: 10px;\n       color: white;\n       position: fixed;\n       bottom: 0;\n       width: 100%;\n   }\n   \n\nStep 5: Run the Application\n1. Start the development server:\n   bash\n   npm start\n   \n2. Open your browser and navigate to http://localhost:3000 to view the UI.\n\nStep 6: Optional - Add Interactivity\n1. Add a button in MainContent.js:\n   javascript\n   import React, { useState } from 'react';\n\n   const MainContent = () => {\n       const [message, setMessage] = useState('This is the main content of the application.');\n\n       const handleClick = () => {\n           setMessage('Button clicked!');\n       };\n\n       return (\n           <main>\n               <p>{message}</p>\n               <button onClick={handleClick}>Click Me</button>\n           </main>\n       );\n   };\n\n   export default MainContent;\n   \n\nThis completes Task2: Design Frontend UI using ReactJS. Test the UI in the browser to ensure it works as expected."
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "what is task1?"
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Details",
+                "content": "Task: Create Backend API\n\nOverview:\nCreate Backend API"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "Help me to build task1."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Help",
+                "content": "Here\u2019s a step-by-step guide to completing Task1: Create Backend API using .NET MVC. Follow these steps carefully:\n\nStep 1: Set Up the Project\n1. Open Visual Studio.\n2. Create a new project:\n   - Select ASP.NET Core Web Application.\n   - Choose API as the project template.\n   - Name the project (e.g., BackendAPI).\n   - Click Create.\n\nStep 2: Define the Model\n1. In the Models folder, create a new class Product.cs:\n   csharp\n   namespace BackendAPI.Models\n   {\n       public class Product\n       {\n           public int Id { get; set; }\n           public string Name { get; set; }\n           public decimal Price { get; set; }\n       }\n   }\n   \n\nStep 3: Create a Controller\n1. Right-click on the Controllers folder and select Add > Controller.\n2. Choose API Controller with read/write actions.\n3. Name it ProductsController.\n4. Replace the generated code with the following:\n   csharp\n   using Microsoft.AspNetCore.Mvc;\n   using BackendAPI.Models;\n   using System.Collections.Generic;\n\n   namespace BackendAPI.Controllers\n   {\n       [Route(\"api/[controller]\")]\n       [ApiController]\n       public class ProductsController : ControllerBase\n       {\n           private static List<Product> products = new List<Product>\n           {\n               new Product { Id = 1, Name = \"Product1\", Price = 10.99m },\n               new Product { Id = 2, Name = \"Product2\", Price = 20.99m }\n           };\n\n           // GET: api/products\n           [HttpGet]\n           public ActionResult<IEnumerable<Product>> Get()\n           {\n               return products;\n           }\n\n           // GET: api/products/5\n           [HttpGet(\"{id}\")]\n           public ActionResult<Product> Get(int id)\n           {\n               var product = products.Find(p => p.Id == id);\n               if (product == null)\n               {\n                   return NotFound();\n               }\n               return product;\n           }\n\n           // POST: api/products\n           [HttpPost]\n           public ActionResult<Product> Post([FromBody] Product product)\n           {\n               products.Add(product);\n               return CreatedAtAction(nameof(Get), new { id = product.Id }, product);\n           }\n\n           // PUT: api/products/5\n           [HttpPut(\"{id}\")]\n           public IActionResult Put(int id, [FromBody] Product updatedProduct)\n           {\n               var product = products.Find(p => p.Id == id);\n               if (product == null)\n               {\n                   return NotFound();\n               }\n               product.Name = updatedProduct.Name;\n               product.Price = updatedProduct.Price;\n               return NoContent();\n           }\n\n           // DELETE: api/products/5\n           [HttpDelete(\"{id}\")]\n           public IActionResult Delete(int id)\n           {\n               var product = products.Find(p => p.Id == id);\n               if (product == null)\n               {\n                   return NotFound();\n               }\n               products.Remove(product);\n               return NoContent();\n           }\n       }\n   }\n   \n\nStep 4: Run the API\n1. Press F5 or click Run to start the application.\n2. Use tools like Postman or Swagger (if enabled) to test the API endpoints:\n   - GET /api/products - Retrieve all products.\n   - GET /api/products/{id} - Retrieve a specific product.\n   - POST /api/products - Add a new product.\n   - PUT /api/products/{id} - Update an existing product.\n   - DELETE /api/products/{id} - Delete a product.\n\nStep 5: Optional - Enable Swagger\n1. Install the Swashbuckle.AspNetCore NuGet package.\n2. Add Swagger configuration in Startup.cs:\n   csharp\n   using Microsoft.OpenApi.Models;\n\n   public void ConfigureServices(IServiceCollection services)\n   {\n       services.AddControllers();\n       services.AddSwaggerGen(c =>\n       {\n           c.SwaggerDoc(\"v1\", new OpenApiInfo { Title = \"BackendAPI\", Version = \"v1\" });\n       });\n   }\n\n   public void Configure(IApplicationBuilder app, IWebHostEnvironment env)\n   {\n       if (env.IsDevelopment())\n       {\n           app.UseDeveloperExceptionPage();\n           app.UseSwagger();\n           app.UseSwaggerUI(c => c.SwaggerEndpoint(\"/swagger/v1/swagger.json\", \"BackendAPI v1\"));\n       }\n\n       app.UseRouting();\n       app.UseEndpoints(endpoints =>\n       {\n           endpoints.MapControllers();\n       });\n   }\n   \n\nStep 6: Test the API\n1. Use Postman or Swagger UI to test all endpoints:\n   - GET /api/products - Should return all products.\n   - GET /api/products/1 - Should return the product with ID 1.\n   - POST /api/products - Add a new product (send JSON body with Id, Name, and Price).\n   - PUT /api/products/1 - Update the product with ID 1 (send JSON body with updated Name and Price).\n   - DELETE /api/products/1 - Delete the product with ID 1.\n\nThis completes Task1: Create Backend API. Your API is now ready for use! \ud83d\ude80"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "help me to design task2."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Help",
+                "content": "Task2: Design Frontend UI - Step-by-Step Solution\n\nStep 1: Create Basic HTML Structure\nhtml\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Frontend UI</title>\n    <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n    <header class=\"app-header\">\n        <h1>My Application</h1>\n    </header>\n    \n    <main class=\"app-main\">\n        <section class=\"content-section\">\n            <!-- Dynamic content will go here -->\n        </section>\n    </main>\n    \n    <footer class=\"app-footer\">\n        <p>\u00a9 2023 My Company</p>\n    </footer>\n    \n    <script src=\"app.js\"></script>\n</body>\n</html>\n\nStep 2: Add Basic CSS Styling (styles.css)\ncss\n/ Reset and base styles /\n {\n    margin: 0;\n    padding: 0;\n    box-sizing: border-box;\n}\n\nbody {\n    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n    line-height: 1.6;\n    color: 333;\n}\n\n.app-header {\n    background-color: 2c3e50;\n    color: white;\n    padding: 1rem;\n    text-align: center;\n}\n\n.app-main {\n    padding: 2rem;\n    min-height: calc(100vh - 150px);\n}\n\n.content-section {\n    max-width: 1200px;\n    margin: 0 auto;\n    padding: 1rem;\n    background-color: f9f9f9;\n    border-radius: 8px;\n    box-shadow: 0 2px 4px rgba(0,0,0,0.1);\n}\n\n.app-footer {\n    background-color: 2c3e50;\n    color: white;\n    text-align: center;\n    padding: 1rem;\n    position: fixed;\n    bottom: 0;\n    width: 100%;\n}\n\nStep 3: Add Interactive Elements (app.js)\njavascript\ndocument.addEventListener('DOMContentLoaded', function() {\n    // Create sample content\n    const contentSection = document.querySelector('.content-section');\n    \n    // Create a button\n    const actionButton = document.createElement('button');\n    actionButton.textContent = 'Click Me';\n    actionButton.className = 'action-btn';\n    \n    // Create a display area\n    const resultDisplay = document.createElement('div');\n    resultDisplay.className = 'result-display';\n    \n    // Add elements to the page\n    contentSection.appendChild(actionButton);\n    contentSection.appendChild(resultDisplay);\n    \n    // Add event listener\n    actionButton.addEventListener('click', function() {\n        resultDisplay.innerHTML = '<p>Button was clicked! Current time: ' + new Date().toLocaleTimeString() + '</p>';\n    });\n});\n\nStep 4: Enhance CSS for Interactive Elements\ncss\n/ Add to styles.css /\n.action-btn {\n    padding: 0.8rem 1.5rem;\n    background-color: 3498db;\n    color: white;\n    border: none;\n    border-radius: 4px;\n    cursor: pointer;\n    font-size: 1rem;\n    transition: background-color 0.3s ease;\n}\n\n.action-btn:hover {\n    background-color: 2980b9;\n}\n\n.result-display {\n    margin-top: 1rem;\n    padding: 1rem;\n    background-color: white;\n    border-radius: 4px;\n    border-left: 4px solid 3498db;\n}\n\nStep 5: Add Responsive Design\ncss\n/ Add to styles.css /\n@media (max-width: 768px) {\n    .app-main {\n        padding: 1rem;\n    }\n    \n    .content-section {\n        padding: 0.5rem;\n    }\n    \n    .action-btn {\n        width: 100%;\n        padding: 1rem;\n    }\n}\n\nStep 6: Final Testing\n1. Create three files in your project folder:\n   - index.html (with the HTML code)\n   - styles.css (with all CSS code)\n   - app.js (with the JavaScript code)\n\n2. Open index.html in your browser to test:\n   - Verify the header, main content, and footer display correctly\n   - Click the button to ensure the interactive functionality works\n   - Resize the browser window to test responsive behavior\n\nThis completes Task2: Design Frontend UI with a clean, responsive interface and basic interactivity. The UI includes:\n- A proper page structure (header, main, footer)\n- Basic styling with CSS\n- Interactive JavaScript elements\n- Responsive design for different screen sizes"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "what uis task2?"
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "DETAILS",
+                "content": "API Error (402): {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 1114. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\",\"code\":402,\"metadata\":{\"provider_name\":null}},\"user_id\":\"user_3B9Rg1S32Akphkuxh70zdF7iGdm\"}"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "what uis task2?"
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "SUMMARY",
+                "content": "API Error (402): {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 1114. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\",\"code\":402,\"metadata\":{\"provider_name\":null}},\"user_id\":\"user_3B9Rg1S32Akphkuxh70zdF7iGdm\"}"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "what uis task2?"
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "INFORMATION",
+                "content": "API Error (402): {\"error\":{\"message\":\"This request requires more credits, or fewer max_tokens. You requested up to 2000 tokens, but can only afford 1628. To increase, visit https://openrouter.ai/settings/credits and upgrade to a paid account\",\"code\":402,\"metadata\":{\"provider_name\":null}},\"user_id\":\"user_3B9Rg1S32Akphkuxh70zdF7iGdm\"}"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "what is task1?"
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Details",
+                "content": "Task: Create Backend API\n\nOverview:\nCreate Backend API"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "help me to build task2."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "INFORMATION",
+                "content": "### Step-by-Step Solution for Task2: Design Frontend UI\n\n#### Step 1: Set Up the Project Structure\nCreate the basic folder structure for the Netflix clone frontend.\n\n```bash\nnetflix-clone/\n\u251c\u2500\u2500 public/\n\u2502   \u251c\u2500\u2500 index.html\n\u251c\u2500\u2500 src/\n\u2502   \u251c\u2500\u2500 components/\n\u2502   \u251c\u2500\u2500 pages/\n\u2502   \u251c\u2500\u2500 App.js\n\u2502   \u251c\u2500\u2500 index.js\n\u2502   \u251c\u2500\u2500 styles/\n\u2514\u2500\u2500 package.json\n```\n\n#### Step 2: Install Required Dependencies\nInstall necessary dependencies for the frontend.\n\n```bash\nnpm install react react-dom react-router-dom axios\n```\n\n#### Step 3: Create the Basic Layout\nCreate the basic layout for the Netflix clone frontend.\n\n```jsx\n// src/App.js\nimport React from 'react';\nimport { BrowserRouter as Router, Route, Routes } from 'react-router-dom';\nimport Home from './pages/Home';\nimport Navbar from './components/Navbar';\nimport Footer from './components/Footer';\n\nfunction App() {\n  return (\n    <Router>\n      <Navbar />\n      <Routes>\n        <Route path=\"/\" element={<Home />} />\n      </Routes>\n      <Footer />\n    </Router>\n  );\n}\n\nexport default App;\n```\n\n#### Step 4: Create the Home Page\nCreate the Home page component.\n\n```jsx\n// src/pages/Home.js\nimport React from 'react';\nimport HeroSection from '../components/HeroSection';\nimport MovieList from '../components/MovieList';\n\nconst Home = () => {\n  return (\n    <div>\n      <HeroSection />\n      <MovieList />\n    </div>\n  );\n};\n\nexport default Home;\n```\n\n#### Step 5: Create the Navbar Component\nCreate the Navbar component.\n\n```jsx\n// src/components/Navbar.js\nimport React from 'react';\nimport { Link } from 'react-router-dom';\n\nconst Navbar = () => {\n  return (\n    <nav>\n      <Link to=\"/\">Home</Link>\n      {/* Add more links as needed */}\n    </nav>\n  );\n};\n\nexport default Navbar;\n```\n\n#### Step 6: Create the Footer Component\nCreate the Footer component.\n\n```jsx\n// src/components/Footer.js\nimport React from 'react';\n\nconst Footer = () => {\n  return (\n    <footer>\n      <p>&copy; 2023 Netflix Clone</p>\n    </footer>\n  );\n};\n\nexport default Footer;\n```\n\n#### Step 7: Create the Hero Section Component\nCreate the Hero Section component.\n\n```jsx\n// src/components/HeroSection.js\nimport React from 'react';\n\nconst HeroSection = () => {\n  return (\n    <div className=\"hero-section\">\n      <h1>Welcome to Netflix Clone</h1>\n      <p>Watch your favorite movies and series</p>\n    </div>\n  );\n};\n\nexport default HeroSection;\n```\n\n#### Step 8: Create the Movie List Component\nCreate the Movie List component.\n\n```jsx\n// src/components/MovieList.js\nimport React from 'react';\n\nconst MovieList = () => {\n  const movies = [\n    { id: 1, title: 'Movie 1', image: 'https://via.placeholder.com/150' },\n    { id: 2, title: 'Movie 2', image: 'https://via.placeholder.com/150' },\n    // Add more movies as needed\n  ];\n\n  return (\n    <div className=\"movie-list\">\n      {movies.map((movie) => (\n        <div key={movie.id} className=\"movie-item\">\n          <img src={movie.image} alt={movie.title} />\n          <h3>{movie.title}</h3>\n        </div>\n      ))}\n    </div>\n  );\n};\n\nexport default MovieList;\n```\n\n#### Step 9: Add Basic Styling\nAdd basic styling to the components.\n\n```css\n/* src/styles/App.css */\nbody {\n  font-family: Arial, sans-serif;\n  margin: 0;\n  padding: 0;\n}\n\nnav {\n  background-color: #141414;\n  padding: 1rem;\n}\n\nnav a {\n  color: #fff;\n  text-decoration: none;\n  margin-right: 1rem;\n}\n\n.hero-section {\n  background-color: #000;\n  color: #fff;\n  text-align: center;\n  padding: 2rem;\n}\n\n.movie-list {\n  display: flex;\n  flex-wrap: wrap;\n  justify-content: center;\n  padding: 1rem;\n}\n\n.movie-item {\n  margin: 1rem;\n  text-align: center;\n}\n\n.movie-item img {\n  width: 150px;\n  height: 225px;\n}\n\nfooter {\n  background-color: #141414;\n  color:"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "what is start date of project?"
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "PROJECT SUMMARY",
+                "content": "**PROJECT NAME**: Netflix clone\n\n**END DATE**: \ud83d\udcc5 2026-03-31\n\n**START DATE**: \ud83d\udcc5 2026-03-29\n\n**DESCRIPTION**: Create a Netflix clone to manage Movies and series.\n\n**TECHNOLOGIES**: \n  \u2022 **Selected**: .NET(MVC), HTML, CSS, JavaScript, Docker, FastAPI, React, Vue"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "chat_id": "chat_1774606991248",
+        "title": "New Chat",
+        "messages": []
+      }
+    ]
+  },
+  "room_1774524014306": {
+    "room_name": "Team Samurai",
+    "project": {
+      "project_name": "Netflix Clone",
+      "description": "Create a netflix clone Application to manage Movies and Series.",
+      "tech_stack": {
+        "Frontend": [
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ],
+        "Backend": [
+          "Java"
+        ]
+      },
+      "tasks": {
+        "task1": {
+          "title": "Create Backend API",
+          "description": "Create Backend API"
+        },
+        "task2": {
+          "title": "Design Frontend UI",
+          "description": "Design Frontend UI"
+        }
+      }
+    },
+    "completed_tasks": [
+      "task1"
+    ],
+    "chats": [
+      {
+        "chat_id": "chat_1774524016446",
+        "title": "What is Team Shengxei Project?",
+        "messages": [
+          {
+            "sender": "user",
+            "text": "What is Team Shengxei Project?"
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Project Info",
+                "content": "Netflix Clone - Create a netflix clone Application to manage Movies and Series.\n\nTechnologies:\nFrontend: HTML, CSS, JavaScript\nBackend: Java"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "what is task1 of Team Samurai?"
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Details",
+                "content": "Task: Create Backend API\n\nOverview:\nCreate Backend API"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "what is task1?"
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Details",
+                "content": "Task: Create Backend API\n\nOverview:\nCreate Backend API"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "help me to build task2."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Dependency Blocked",
+                "content": "You must complete task1 before starting this task."
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "task1 is done."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Completed",
+                "content": "task1 marked as completed."
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "help me to build task2."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "SUMMARY",
+                "content": "### Step-by-Step Solution for Task2: Design Frontend UI\n\n#### Step 1: Set Up the Basic HTML Structure\nCreate the basic HTML structure for the Netflix clone frontend. This includes a navigation bar, a hero section, and sections for movies and series.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Netflix Clone</title>\n    <link rel=\"stylesheet\" href=\"styles.css\">\n</head>\n<body>\n    <header>\n        <nav>\n            <div class=\"logo\">NETFLIX</div>\n            <ul class=\"nav-links\">\n                <li><a href=\"#\">Home</a></li>\n                <li><a href=\"#\">TV Shows</a></li>\n                <li><a href=\"#\">Movies</a></li>\n                <li><a href=\"#\">Latest</a></li>\n            </ul>\n        </nav>\n    </header>\n\n    <section class=\"hero\">\n        <div class=\"hero-content\">\n            <h1>Unlimited movies, TV shows, and more.</h1>\n            <p>Watch anywhere. Cancel anytime.</p>\n            <button>Get Started</button>\n        </div>\n    </section>\n\n    <section class=\"movies\">\n        <h2>Popular Movies</h2>\n        <div class=\"movie-list\">\n            <!-- Movie items will be dynamically added here -->\n        </div>\n    </section>\n\n    <section class=\"series\">\n        <h2>Popular Series</h2>\n        <div class=\"series-list\">\n            <!-- Series items will be dynamically added here -->\n        </div>\n    </section>\n\n    <footer>\n        <p>&copy; 2023 Netflix Clone</p>\n    </footer>\n\n    <script src=\"script.js\"></script>\n</body>\n</html>\n```\n\n#### Step 2: Style the Frontend Using CSS\nAdd CSS to style the HTML elements. This includes styling the navigation bar, hero section, movie and series sections, and footer.\n\n```css\n/* styles.css */\nbody {\n    font-family: 'Arial', sans-serif;\n    margin: 0;\n    padding: 0;\n    background-color: #141414;\n    color: #fff;\n}\n\nheader {\n    display: flex;\n    justify-content: space-between;\n    padding: 20px 50px;\n    background-color: #000;\n}\n\n.logo {\n    font-size: 24px;\n    font-weight: bold;\n}\n\n.nav-links {\n    list-style: none;\n    display: flex;\n    gap: 20px;\n}\n\n.nav-links li a {\n    text-decoration: none;\n    color: #fff;\n    font-size: 18px;\n}\n\n.hero {\n    background-image: url('hero-bg.jpg');\n    background-size: cover;\n    background-position: center;\n    height: 100vh;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    text-align: center;\n}\n\n.hero-content h1 {\n    font-size: 48px;\n    margin-bottom: 20px;\n}\n\n.hero-content p {\n    font-size: 24px;\n    margin-bottom: 30px;\n}\n\n.hero-content button {\n    padding: 15px 30px;\n    font-size: 18px;\n    background-color: #e50914;\n    color: #fff;\n    border: none;\n    cursor: pointer;\n}\n\n.movies, .series {\n    padding: 50px;\n}\n\n.movies h2, .series h2 {\n    font-size: 36px;\n    margin-bottom: 20px;\n}\n\n.movie-list, .series-list {\n    display: flex;\n    gap: 20px;\n    overflow-x: auto;\n}\n\nfooter {\n    text-align: center;\n    padding: 20px;\n    background-color: #000;\n}\n```\n\n#### Step 3: Add JavaScript for Dynamic Content\nAdd JavaScript to dynamically load movie and series items into the respective sections.\n\n```javascript\n// script.js\nconst movieList = document.querySelector('.movie-list');\nconst seriesList = document.querySelector('.series-list');\n\nconst movies = [\n    { title: 'Movie 1', image: 'movie1.jpg' },\n    { title: 'Movie 2', image: 'movie2.jpg' },\n    { title: 'Movie 3', image: 'movie3.jpg' },\n    { title: 'Movie 4', image: 'movie4.jpg' },\n];\n\nconst series = [\n    { title: 'Series 1', image: 'series1.jpg' },\n    { title: 'Series 2', image: 'series2"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "current_chat_id": "chat_1774524016446"
+  },
+  "room_1774524282271": {
+    "room_name": "Team Spring",
+    "project": {
+      "project_name": "Spotify Clone",
+      "description": "Spotify is a digital music, podcast, and video service that gives you access to millions of songs and other content from creators all over the world.\n\nBasic functions such as playing music are totally free, but you can also choose to upgrade to Spotify Premium.\n\nWhether you have Premium or not, you can:\n\nGet recommendations based on your taste\nBuild collections of music and podcasts\nAnd more!\nSpotify is available across a range of devices, including computers, phones, tablets, speakers, TVs, and cars, and you can easily transition from one to another with Spotify Connect.",
+      "tech_stack": {
+        "Frontend": [
+          "Angular"
+        ],
+        "Backend": [
+          "NodeJS"
+        ],
+        "Database": [
+          "MongoDB"
+        ]
+      },
+      "tasks": {
+        "task1": {
+          "title": "Understand The Project",
+          "description": "Understand The Project"
+        },
+        "task2": {
+          "title": "Design Frontend UI For Home Page",
+          "description": "Design Frontend UI For Home Page"
+        },
+        "task3": {
+          "title": "connect Frontend and Backend with Database and Create Dynamic Home Page",
+          "description": "connect Frontend and Backend with Database and Create Dynamic Home Page"
+        }
+      }
+    },
+    "completed_tasks": [
+      "task1",
+      "task2"
+    ],
+    "chats": [
+      {
+        "chat_id": "chat_1774611369360",
+        "title": "Help me to complete task1.",
+        "messages": [
+          {
+            "sender": "user",
+            "text": "help me to complete task1."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Help",
+                "content": "Step-by-Step Solution to Understand the Project (Task 1)\n\nSince Task 1 is about understanding the project, there's no code required. Instead, we will break down the project description and provide a clear explanation of what the Spotify Clone project entails.\n\nStep 1: Understand the Project Overview\nThe Spotify Clone project aims to replicate the core functionalities of Spotify, a digital music, podcast, and video streaming service. The project will focus on creating a platform where users can:\n- Access millions of songs and podcasts.\n- Get personalized recommendations based on their taste.\n- Build and manage collections of music and podcasts.\n- Play music seamlessly across devices.\n\nStep 2: Key Features to Implement\nBased on the project description, here are the key features to focus on:\n1. Music and Podcast Streaming  \n   - Allow users to play music and podcasts for free.\n   - Provide an option to upgrade to a premium version for additional features.\n\n2. Personalized Recommendations  \n   - Suggest songs, playlists, and podcasts based on user preferences.\n\n3. Collections Management  \n   - Enable users to create, save, and manage playlists and libraries.\n\n4. Cross-Device Compatibility  \n   - Ensure the platform works seamlessly across devices (computers, phones, tablets, etc.).\n\nStep 3: Tech Stack Considerations\nSince the task does not specify a tech stack, we will focus on understanding the project requirements. However, common technologies for such projects include:\n- Frontend: React.js, Angular, or Vue.js for building the user interface.\n- Backend: Node.js, Django, or Flask for handling server-side logic.\n- Database: MongoDB, PostgreSQL, or Firebase for storing user and music data.\n- Audio Streaming: Web Audio API or third-party libraries like Howler.js.\n\nStep 4: Project Scope\nThe project will involve:\n- Designing a user-friendly interface for browsing and playing music.\n- Implementing backend APIs for managing user accounts, playlists, and music streaming.\n- Integrating a recommendation engine for personalized content.\n- Ensuring cross-device compatibility and smooth transitions between devices.\n\nStep 5: Next Steps\nOnce you have a clear understanding of the project, the next tasks will involve setting up the development environment, designing the UI, and implementing the core features.\n\nSummary\nTask 1 is about understanding the Spotify Clone project. By breaking down the project description, identifying key features, and considering the tech stack, you now have a solid foundation to proceed with the development. No code is required for this task, as it is purely about comprehension.\n\nLet me know if you need help with the next task!"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "Task1 is done."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Already Completed",
+                "content": "task1 is already completed."
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "What is task2? Help me to build task2."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Details",
+                "content": "Task: Design Frontend UI For Home Page\n\nOverview:\nDesign Frontend UI For Home Page"
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "Help me to build task2."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Help",
+                "content": "Step-by-Step Solution for Task 2: Design Frontend UI For Home Page\n\nStep 1: Set Up Angular Project\nEnsure you have Angular CLI installed. If not, install it globally using:\nbash\nnpm install -g @angular/cli\n\nCreate a new Angular project for the Spotify Clone:\nbash\nng new spotify-clone\ncd spotify-clone\n\nStep 2: Generate Components\nGenerate the necessary components for the Home Page:\nbash\nng generate component home\nng generate component navbar\nng generate component sidebar\nng generate component footer\n\nStep 3: Design Navbar Component\nUpdate the navbar.component.html file:\nhtml\n<nav class=\"navbar\">\n  <div class=\"navbar-left\">\n    <a href=\"\" class=\"logo\">Spotify Clone</a>\n  </div>\n  <div class=\"navbar-right\">\n    <a href=\"\" class=\"nav-link\">Home</a>\n    <a href=\"\" class=\"nav-link\">Search</a>\n    <a href=\"\" class=\"nav-link\">Library</a>\n  </div>\n</nav>\n\nUpdate the navbar.component.css file:\ncss\n.navbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 1rem;\n  background-color: 000;\n  color: fff;\n}\n\n.navbar-left .logo {\n  font-size: 1.5rem;\n  font-weight: bold;\n  color: 1db954;\n  text-decoration: none;\n}\n\n.navbar-right .nav-link {\n  margin-left: 1rem;\n  color: fff;\n  text-decoration: none;\n}\n\n.navbar-right .nav-link:hover {\n  color: 1db954;\n}\n\nStep 4: Design Sidebar Component\nUpdate the sidebar.component.html file:\nhtml\n<div class=\"sidebar\">\n  <a href=\"\" class=\"sidebar-link\">Home</a>\n  <a href=\"\" class=\"sidebar-link\">Search</a>\n  <a href=\"\" class=\"sidebar-link\">Library</a>\n</div>\n\nUpdate the sidebar.component.css file:\ncss\n.sidebar {\n  width: 200px;\n  background-color: 000;\n  padding: 1rem;\n}\n\n.sidebar-link {\n  display: block;\n  color: fff;\n  text-decoration: none;\n  margin-bottom: 1rem;\n}\n\n.sidebar-link:hover {\n  color: 1db954;\n}\n\nStep 5: Design Footer Component\nUpdate the footer.component.html file:\nhtml\n<footer class=\"footer\">\n  <p>&copy; 2023 Spotify Clone. All rights reserved.</p>\n</footer>\n\nUpdate the footer.component.css file:\ncss\n.footer {\n  text-align: center;\n  padding: 1rem;\n  background-color: 000;\n  color: fff;\n}\n\nStep 6: Design Home Component\nUpdate the home.component.html file:\nhtml\n<div class=\"home\">\n  <app-navbar></app-navbar>\n  <div class=\"content\">\n    <app-sidebar></app-sidebar>\n    <div class=\"main-content\">\n      <h1>Welcome to Spotify Clone</h1>\n      <p>Discover new music and podcasts tailored just for you.</p>\n    </div>\n  </div>\n  <app-footer></app-footer>\n</div>\n\nUpdate the home.component.css file:\ncss\n.home {\n  display: flex;\n  flex-direction: column;\n  height: 100vh;\n}\n\n.content {\n  display: flex;\n  flex: 1;\n}\n\n.main-content {\n  flex: 1;\n  padding: 2rem;\n  background-color: 181818;\n  color: fff;\n}\n\n.main-content h1 {\n  font-size: 2rem;\n  margin-bottom: 1rem;\n}\n\n.main-content p {\n  font-size: 1.2rem;\n}\n\nStep 7: Update App Component\nUpdate the app.component.html file to include the Home component:\nhtml\n<app-home></app-home>\n\nStep 8: Run the Application\nRun the Angular application to see the Home Page UI:\nbash\nng serve --open\n\nSummary\nTask 2 is completed. The Home Page UI for the Spotify Clone project is designed using Angular, including Navbar, Sidebar, Footer, and Main Content components. The UI is responsive and visually appealing, ready for further development."
+              }
+            ]
+          },
+          {
+            "sender": "user",
+            "text": "Help me to build task3."
+          },
+          {
+            "sender": "bot",
+            "data": [
+              {
+                "title": "Task Help",
+                "content": "Step-by-Step Solution for Task 3: Connect Frontend and Backend with Database and Create Dynamic Home Page\n\nStep 1: Set Up MongoDB Database\n1. Install MongoDB: Ensure MongoDB is installed on your system or use MongoDB Atlas for a cloud-based database.\n2. Create a Database: Create a database named spotify_clone.\n3. Create Collections: Create collections like songs, playlists, and users.\n\nStep 2: Set Up Backend with Node.js and Express\n1. Initialize Node.js Project:\n   bash\n   mkdir spotify-clone-backend\n   cd spotify-clone-backend\n   npm init -y\n   \n\n2. Install Required Packages:\n   bash\n   npm install express mongoose cors dotenv\n   \n\n3. Create Backend Structure:\n   \n   spotify-clone-backend/\n   \u251c\u2500\u2500 models/\n   \u251c\u2500\u2500 routes/\n   \u251c\u2500\u2500 controllers/\n   \u251c\u2500\u2500 .env\n   \u251c\u2500\u2500 server.js\n   \n\n4. Configure .env File:\n   env\n   PORT=5000\n   MONGO_URI=mongodb://localhost:27017/spotify_clone\n   \n\n5. Create server.js:\n   javascript\n   const express = require(\"express\");\n   const mongoose = require(\"mongoose\");\n   const cors = require(\"cors\");\n   const dotenv = require(\"dotenv\");\n\n   dotenv.config();\n\n   const app = express();\n   app.use(cors());\n   app.use(express.json());\n\n   // Connect to MongoDB\n   mongoose\n     .connect(process.env.MONGO_URI, {\n       useNewUrlParser: true,\n       useUnifiedTopology: true,\n     })\n     .then(() => console.log(\"Connected to MongoDB\"))\n     .catch((err) => console.error(\"MongoDB connection error:\", err));\n\n   // Routes\n   app.use(\"/api/songs\", require(\"./routes/songRoutes\"));\n   app.use(\"/api/playlists\", require(\"./routes/playlistRoutes\"));\n\n   const PORT = process.env.PORT || 5000;\n   app.listen(PORT, () => console.log(Server running on port ${PORT}));\n   \n\nStep 3: Create MongoDB Models\n1. Create models/Song.js:\n   javascript\n   const mongoose = require(\"mongoose\");\n\n   const SongSchema = new mongoose.Schema({\n     title: { type: String, required: true },\n     artist: { type: String, required: true },\n     album: { type: String, required: true },\n     genre: { type: String, required: true },\n     duration: { type: Number, required: true },\n     url: { type: String, required: true },\n   });\n\n   module.exports = mongoose.model(\"Song\", SongSchema);\n   \n\n2. Create models/Playlist.js:\n   javascript\n   const mongoose = require(\"mongoose\");\n\n   const PlaylistSchema = new mongoose.Schema({\n     name: { type: String, required: true },\n     songs: [{ type: mongoose.Schema.Types.ObjectId, ref: \"Song\" }],\n   });\n\n   module.exports = mongoose.model(\"Playlist\", PlaylistSchema);\n   \n\nStep 4: Create Backend Routes and Controllers\n1. Create routes/songRoutes.js:\n   javascript\n   const express = require(\"express\");\n   const router = express.Router();\n   const SongController = require(\"../controllers/songController\");\n\n   router.get(\"/\", SongController.getAllSongs);\n   router.post(\"/\", SongController.createSong);\n\n   module.exports = router;\n   \n\n2. Create controllers/songController.js:\n   javascript\n   const Song = require(\"../models/Song\");\n\n   const getAllSongs = async (req, res) => {\n     try {\n       const songs = await Song.find();\n       res.status(200).json(songs);\n     } catch (err) {\n       res.status(500).json({ message: err.message });\n     }\n   };\n\n   const createSong = async (req, res) => {\n     const { title, artist, album, genre, duration, url } = req.body;\n     const song = new Song({ title, artist, album, genre, duration, url });\n     try {\n       const newSong = await song.save();\n       res.status(201).json(newSong);\n     } catch (err) {\n       res.status(400).json({ message: err.message });\n     }\n   };\n\n   module.exports = { getAllSongs, createSong };\n   \n\n3. Create routes/playlistRoutes.js:\n   javascript\n   const express = require(\"express\");\n   const router = express.Router();\n   const PlaylistController = require(\"../controllers/playlistController\");\n\n   router.get(\"/\", PlaylistController.getAllPlaylists);\n   router.post(\"/\", PlaylistController.createPlaylist);\n\n   module.exports = router;\n   \n\n4. Create controllers/playlistController.js:\n   javascript\n   const Playlist = require(\"../models/Playlist\");\n\n   const getAllPlaylists = async (req, res) => {\n     try {\n       const playlists = await Playlist.find().populate(\"songs\");\n       res.status(200).json(playlists);\n     } catch (err) {\n       res.status(500).json({ message: err.message });\n     }\n   };\n\n   const createPlaylist = async (req, res) => {\n     const { name, songs } = req.body;\n     const playlist = new Playlist({ name, songs });\n     try {\n       const newPlaylist = await playlist.save();\n       res.status(201).json(newPlaylist);\n     } catch (err) {\n       res.status(400).json({ message: err.message });\n     }\n   };\n\n   module.exports = { getAllPlaylists, createPlaylist };\n   \n\nStep 5: Update Frontend to Fetch Data from Backend\n1. Install Axios:\n   bash\n   npm install axios\n   \n\n2. Update home.component.ts:\n   typescript\n   import { Component, OnInit } from '@angular/core';\n   import axios from 'axios';\n\n   @Component({\n     selector: 'app-home',\n     templateUrl: './home.component.html',\n     styleUrls: ['./home.component.css'],\n   })\n   export class HomeComponent implements OnInit {\n     songs: any[] = [];\n     playlists: any[] = [];\n\n     ngOnInit(): void {\n       this.fetchSongs();\n       this.fetchPlaylists();\n     }\n\n     async fetchSongs() {\n       try {\n         const response = await axios.get('http://localhost:5000/api/songs');\n         this.songs = response.data;\n       } catch (error) {\n         console.error('Error fetching songs:', error);\n       }\n     }\n\n     async fetchPlaylists() {\n       try {\n         const response = await axios.get('http://localhost:5000/api/playlists');\n         this.playlists = response.data;\n       } catch (error) {\n         console.error('Error fetching playlists:', error);\n       }\n     }\n   }\n   \n\n3. Update home.component.html:\n   html\n   <div class=\"home\">\n     <app-navbar></app-navbar>\n     <div class=\"content\">\n       <app-sidebar></app-sidebar>\n       <div class=\"main-content\">\n         <h1>Welcome to Spotify Clone</h1>\n         <p>Discover new music and podcasts tailored just for you.</p>\n\n         <h2>Songs</h2>\n         <div ngFor=\"let song of songs\" class=\"song\">\n           <p>{{ song.title }} - {{ song.artist }}</p>\n         </div>\n\n         <h2>Playlists</h2>\n         <div ngFor=\"let playlist of playlists\" class=\"playlist\">\n           <p>{{ playlist.name }}</p>\n         </div>\n       </div>\n     </div>\n     <app-footer></app-footer>\n   </div>\n   \n\nStep 6: Test the Application\n1. Start Backend:\n   bash\n   node server.js\n   \n\n2. Start Frontend:\n   bash\n   ng serve --open\n   \n\n3. Verify: Check the Home Page to ensure songs and playlists are dynamically loaded from the backend.\n\nSummary\nTask 3 is completed. The Frontend and Backend are connected with MongoDB, and the Home Page dynamically displays songs and playlists fetched from the database."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "current_chat_id": "chat_1774611369360"
+  },
+  "room_1774595159070": {
+    "room_name": "Team We3vision",
+    "project": {},
+    "completed_tasks": [],
+    "chats": [
+      {
+        "chat_id": "chat_1774595159252",
+        "title": "New Chat",
+        "messages": []
+      }
+    ],
+    "current_chat_id": "chat_1774595159252"
+  },
+  "room_1774604022589": {
+    "room_name": "Team ABC",
+    "project": {},
+    "completed_tasks": [],
+    "chats": [
+      {
+        "chat_id": "chat_1774604022721",
+        "title": "New Chat",
+        "messages": []
+      }
+    ],
+    "current_chat_id": "chat_1774604022721"
+  }
+}
